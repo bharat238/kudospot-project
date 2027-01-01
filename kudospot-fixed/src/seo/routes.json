@@ -1,0 +1,15 @@
+{
+  "origin": "https://kudospot.pages.dev",
+  "routes": {
+    "/": { "title": "KudoSpot: testimonial software for Indian freelancers and agencies", "description": "Collect customer testimonials with a link, polish them with AI, get the customer's approval and show them on your site. Free plan, paid plans from ₹499/month." },
+    "/pricing": { "title": "KudoSpot pricing: free plan, then ₹499 per month", "description": "Compare KudoSpot's Free, Starter (₹499/month) and Pro (₹1,299/month) plans for collecting and displaying testimonials." },
+    "/for/freelancers": { "title": "Testimonial tool for freelancers | KudoSpot", "description": "Send clients one link, collect their feedback, get approval and show it on your portfolio. Built for freelancers in India." },
+    "/compare/senja": { "title": "KudoSpot vs Senja: a Senja alternative priced in rupees", "description": "See how KudoSpot and Senja compare on price and features for collecting and displaying testimonials." },
+    "/help": { "title": "Help and FAQ | KudoSpot", "description": "Answers about collecting testimonials, AI rewrites, approvals, widgets, billing and your KudoSpot account." },
+    "/contact": { "title": "Contact KudoSpot", "description": "Questions, feedback or a feature request? Get in touch with the KudoSpot team." },
+    "/affiliates": { "title": "KudoSpot affiliate programme", "description": "Refer people to KudoSpot and learn how affiliate commission works." },
+    "/changelog": { "title": "Changelog | KudoSpot", "description": "New features, improvements and fixes in KudoSpot." },
+    "/privacy": { "title": "Privacy policy | KudoSpot", "description": "How KudoSpot collects, uses and protects your data." },
+    "/terms": { "title": "Terms of service | KudoSpot", "description": "The terms that apply when you use KudoSpot." }
+  }
+}

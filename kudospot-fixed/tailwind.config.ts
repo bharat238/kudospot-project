@@ -7,14 +7,29 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: { DEFAULT: "1.25rem", md: "2rem" },
       screens: {
-        "2xl": "1400px",
+        "2xl": "1200px",
       },
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Instrument Sans Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque Variable"', 'system-ui', 'sans-serif'],
+      },
+      // Major-third type scale (1.25)
+      fontSize: {
+        xs: ["0.8rem", { lineHeight: "1.25rem" }],
+        sm: ["0.9rem", { lineHeight: "1.4rem" }],
+        base: ["1rem", { lineHeight: "1.6rem" }],
+        lg: ["1.125rem", { lineHeight: "1.75rem" }],
+        xl: ["1.25rem", { lineHeight: "1.75rem" }],
+        "2xl": ["1.563rem", { lineHeight: "2rem" }],
+        "3xl": ["1.953rem", { lineHeight: "2.25rem" }],
+        "4xl": ["2.441rem", { lineHeight: "2.75rem" }],
+        "5xl": ["3.052rem", { lineHeight: "1.08" }],
+        "6xl": ["3.815rem", { lineHeight: "1.02" }],
+        display: ["clamp(2.75rem, 1.4rem + 4.6vw, 4.768rem)", { lineHeight: "0.98", letterSpacing: "-0.035em" }],
       },
       backgroundImage: {
         'gradient-primary': 'var(--gradient-primary)',

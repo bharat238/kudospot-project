@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card } from "@/components/ui/card";
+import { AuthLayout } from "@/components/AuthLayout";
 import { toast } from "sonner";
 
 const GoogleIcon = () => (
@@ -50,13 +50,7 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-soft p-4">
-      <div className="w-full max-w-md">
-        <Link to="/" className="flex items-center justify-center gap-2 font-bold text-xl mb-8">
-          <img src="/kudospot-icon.svg" alt="KudoSpot" className="h-8 w-8" />
-          KudoSpot
-        </Link>
-        <Card className="p-8 shadow-elevated">
+    <AuthLayout>
           <h1 className="text-2xl font-bold mb-1">Welcome back</h1>
           <p className="text-sm text-muted-foreground mb-6">Log in to your dashboard.</p>
 
@@ -73,14 +67,14 @@ const Login = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              <Input id="email" type="email" inputMode="email" autoComplete="email" enterKeyHint="next" value={email} onChange={(e) => setEmail(e.target.value)} required />
             </div>
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <Label htmlFor="password">Password</Label>
                 <Link to="/forgot-password" className="text-xs text-primary hover:underline">Forgot password?</Link>
               </div>
-              <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+              <Input id="password" type="password" autoComplete="current-password" enterKeyHint="go" value={password} onChange={(e) => setPassword(e.target.value)} required />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Logging in…" : "Log in"}
@@ -89,9 +83,7 @@ const Login = () => {
           <p className="text-sm text-center text-muted-foreground mt-6">
             Don't have an account? <Link to="/signup" className="text-primary font-medium hover:underline">Sign up</Link>
           </p>
-        </Card>
-      </div>
-    </div>
+    </AuthLayout>
   );
 };
 

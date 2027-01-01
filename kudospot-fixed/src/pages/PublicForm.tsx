@@ -6,11 +6,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
-import { Star, Check } from "lucide-react";
+import { Check, SearchX } from "lucide-react";
 import KudoSpotIcon from "@/components/KudoSpotIcon";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/track";
-import { Helmet } from "react-helmet";
+import { Seo } from "@/components/Seo";
+import { StarInput } from "@/components/StarRating";
+import { PageSkeleton } from "@/components/PageSkeleton";
+import { StatusScreen } from "@/components/StatusScreen";
 
 const PublicForm = () => {
   const { slug } = useParams();
@@ -100,8 +103,8 @@ const PublicForm = () => {
     }
   };
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center text-muted-foreground">Loading…</div>;
-  if (!form) return <div className="min-h-screen flex items-center justify-center text-muted-foreground">Form not found.</div>;
+  if (loading) return <PageSkeleton />;
+  if (!form) return <StatusScreen icon={SearchX} tone="error" title="Form not found"><p>Check the link with the person who sent it.</p></StatusScreen>;
 
   const accent = form.brand_color || "#7C3AED";
   const questions: string[] = Array.isArray(form.questions) ? form.questions : [];
@@ -111,13 +114,7 @@ const PublicForm = () => {
   if (submitted) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-secondary/30 p-4">
-        <Helmet>
-          <title>{pageTitle}</title>
-          <meta name="description" content={pageDesc} />
-          <meta property="og:title" content={pageTitle} />
-          <meta property="og:description" content={pageDesc} />
-          <meta name="robots" content="noindex" />
-        </Helmet>
+        <Seo title={pageTitle} description={pageDesc} noindex />
         <Card className="max-w-md w-full p-10 text-center">
           {form.logo_url && <img src={form.logo_url} alt="Logo" className="h-12 mx-auto mb-4 object-contain" />}
           <div className="h-14 w-14 rounded-full mx-auto mb-4 flex items-center justify-center text-white" style={{ background: accent }}>
@@ -131,14 +128,8 @@ const PublicForm = () => {
 
   return (
     <div className="min-h-screen bg-secondary/30 py-10 px-4">
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDesc} />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={pageDesc} />
-        <meta name="robots" content="noindex" />
-      </Helmet>
-      <Card className="max-w-xl mx-auto p-8">
+      <Seo title={pageTitle} description={pageDesc} noindex />
+      <Card className="mx-auto max-w-xl rounded-2xl p-6 shadow-card sm:p-8">
         {form.logo_url ? (
           <img src={form.logo_url} alt="Logo" className="h-12 mb-5 object-contain" />
         ) : (
@@ -162,23 +153,22 @@ const PublicForm = () => {
           {form.collect_rating && (
             <div>
               <Label>How would you rate your experience?</Label>
-              <div className="flex gap-1 mt-2">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <button type="button" key={n} onClick={() => setData({ ...data, rating: n })}>
-                    <Star className={`h-8 w-8 ${n <= data.rating ? "fill-warning text-warning" : "text-muted"}`} />
-                  </button>
-                ))}
+              <div className="mt-2">
+                <StarInput label="Your rating" value={data.rating} onChange={(n) => setData({ ...data, rating: n })} />
               </div>
             </div>
           )}
           <div>
-            <Label>Your testimonial *</Label>
+            <Label htmlFor="original_text">Your testimonial *</Label>
             {questions.length > 0 && (
               <ul className="text-xs text-muted-foreground mt-1 mb-2 list-disc pl-5 space-y-0.5">
                 {questions.map((q, i) => <li key={i}>{q}</li>)}
               </ul>
             )}
             <Textarea
+              id="original_text"
+              aria-describedby="text-count"
+              onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) e.currentTarget.form?.requestSubmit(); }}
               required
               rows={6}
               value={data.original_text}
@@ -186,24 +176,15 @@ const PublicForm = () => {
               maxLength={MAX_CHARS}
               placeholder="Tell us your story…"
             />
-            <div style={{ 
-              textAlign: 'right', 
-              fontSize: '12px', 
-              marginTop: '4px', 
-              color: data.original_text.length >= MAX_CHARS 
-                ? '#ef4444' 
-                : data.original_text.length >= MAX_CHARS * 0.9 
-                ? '#f59e0b' 
-                : '#9ca3af', 
-            }}>
-              {data.original_text.length} / {MAX_CHARS}
-            </div>
+<p id="text-count" className={`mt-1 text-right text-xs tabular-nums ${data.original_text.length >= MAX_CHARS ? "text-destructive" : "text-muted-foreground"}`}>
+              {data.original_text.length} / {MAX_CHARS}. Ctrl or ⌘ + Enter sends.
+            </p>
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div><Label>Name *</Label><Input required value={data.customer_name} onChange={(e) => setData({ ...data, customer_name: e.target.value })} /></div>
-            <div><Label>Email</Label><Input type="email" value={data.customer_email} onChange={(e) => setData({ ...data, customer_email: e.target.value })} /></div>
-            <div><Label>Role</Label><Input value={data.customer_role} onChange={(e) => setData({ ...data, customer_role: e.target.value })} /></div>
-            <div><Label>Company</Label><Input value={data.customer_company} onChange={(e) => setData({ ...data, customer_company: e.target.value })} /></div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div><Label htmlFor="customer_name">Name *</Label><Input id="customer_name" required autoComplete="name" enterKeyHint="next" value={data.customer_name} onChange={(e) => setData({ ...data, customer_name: e.target.value })} /></div>
+            <div><Label htmlFor="customer_email">Email</Label><Input id="customer_email" type="email" inputMode="email" autoComplete="email" enterKeyHint="next" value={data.customer_email} onChange={(e) => setData({ ...data, customer_email: e.target.value })} /></div>
+            <div><Label htmlFor="customer_role">Role</Label><Input id="customer_role" autoComplete="organization-title" enterKeyHint="next" value={data.customer_role} onChange={(e) => setData({ ...data, customer_role: e.target.value })} /></div>
+            <div><Label htmlFor="customer_company">Company</Label><Input id="customer_company" autoComplete="organization" enterKeyHint="next" value={data.customer_company} onChange={(e) => setData({ ...data, customer_company: e.target.value })} /></div>
           </div>
           <Button type="submit" disabled={submitting} className="w-full text-white" style={{ background: accent }}>
             {submitting ? "Sending…" : "Submit testimonial"}

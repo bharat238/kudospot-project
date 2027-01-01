@@ -1,0 +1,8 @@
+[
+  { "q": "How does the AI rewrite work?", "a": "You pick a testimonial and KudoSpot restructures it into a problem, work and result story. Check it against the original, then ask your client to approve the wording." },
+  { "q": "Do clients approve the rewrite?", "a": "You can send each client an approval link so they confirm the wording before you publish it." },
+  { "q": "Is there a free plan?", "a": "Yes. The free plan includes 10 testimonials, 5 AI rewrites and 1 widget. No card is needed." },
+  { "q": "Can I use my own brand?", "a": "Yes. Upload your logo and choose a brand colour for your collection forms and widgets." },
+  { "q": "Where do widgets work?", "a": "Anywhere that accepts an HTML snippet, such as WordPress, Webflow, Shopify, Framer or a custom site." },
+  { "q": "Can I cancel any time?", "a": "Yes, from Settings." }
+]

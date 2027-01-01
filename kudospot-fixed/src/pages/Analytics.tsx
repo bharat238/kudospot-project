@@ -1,3 +1,5 @@
+import { ListSkeleton } from "@/components/PageSkeleton";
+import { PageHeader } from "@/components/PageHeader";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { Card } from "@/components/ui/card";
@@ -374,11 +376,10 @@ const Analytics = () => {
 
   return (
     <AppShell>
-      <div className="mb-6 flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <h1 className="text-3xl font-bold mb-1">Analytics</h1>
-          <p className="text-muted-foreground">How your social proof is performing.</p>
-        </div>
+      <PageHeader
+        title="Analytics"
+        description="How your social proof is performing."
+        actions={<>
         <div className="flex gap-2 flex-wrap">
           <Tabs value={range} onValueChange={setRange}>
             <TabsList>
@@ -397,7 +398,8 @@ const Analytics = () => {
             Download PDF
           </Button>
         </div>
-      </div>
+        </>}
+      />
 
       <div className="mb-6 flex gap-3 flex-wrap">
         <div className="flex items-center gap-2">
@@ -427,7 +429,7 @@ const Analytics = () => {
       </div>
 
       {loading ? (
-        <div className="py-24 text-center text-muted-foreground"><Loader2 className="h-6 w-6 animate-spin mx-auto" /></div>
+        <ListSkeleton rows={4} />
       ) : (
         <div ref={reportRef} className="bg-background space-y-6 p-2">
 

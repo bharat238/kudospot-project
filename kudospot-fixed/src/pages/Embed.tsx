@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { Star } from "lucide-react";
+import { MessageSquareQuote, Star } from "lucide-react";
+import { ListSkeleton } from "@/components/PageSkeleton";
 import { trackEvent } from "@/lib/track";
 
 const Embed = () => {
@@ -17,7 +18,7 @@ const Embed = () => {
       if (!w) { setLoading(false); return; }
       setWidget(w);
       if (w.testimonial_ids?.length) {
-        const { data: t } = await supabase.from("testimonials").select("*").in("id", w.testimonial_ids);
+        const { data: t } = await supabase.from("testimonials").select("id, customer_name, customer_role, customer_company, customer_avatar_url, approved_text, ai_rewritten_text, original_text, rating, created_at").in("id", w.testimonial_ids);
         setItems(t || []);
       }
       // atomic increment views (best-effort)
@@ -39,7 +40,7 @@ const Embed = () => {
     return () => clearInterval(t);
   }, [widget, items]);
 
-  if (loading) return <div className="p-6 text-sm text-muted-foreground">Loading…</div>;
+  if (loading) return <div className="p-4"><ListSkeleton rows={2} /></div>;
   if (!widget) {
     return (
       <div style={{
@@ -54,7 +55,7 @@ const Embed = () => {
         padding: '24px',
       }}>
         <div>
-          <div style={{ fontSize: '32px', marginBottom: '12px' }}>💬</div>
+          <MessageSquareQuote aria-hidden="true" style={{ margin: "0 auto 12px" }} />
           <div style={{ fontWeight: 500, marginBottom: '4px' }}>Testimonials unavailable</div>
           <div style={{ fontSize: '12px' }}>This widget could not be loaded.</div>
         </div>
@@ -67,7 +68,7 @@ const Embed = () => {
   const text = (t: any) => t.approved_text || t.ai_rewritten_text || t.original_text;
 
   const Quote = ({ t }: { t: any }) => (
-    <div onClick={handleClick} className="bg-white border p-5 shadow-sm cursor-pointer hover:shadow-md transition" style={{ borderRadius: radius }}>
+    <div onClick={handleClick} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleClick(); }} className="bg-white border p-5 shadow-sm cursor-pointer hover:shadow-md transition" style={{ borderRadius: radius }}>
       {t.rating && <div className="flex mb-2">{[...Array(t.rating)].map((_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" style={{ color: accent }} />)}</div>}
       <p className="text-sm leading-relaxed text-gray-700 mb-3">"{text(t)}"</p>
       <div className="flex items-center gap-2">
@@ -100,7 +101,7 @@ const Embed = () => {
       <div className="p-4">
         {items[idx] && <Quote t={items[idx]} />}
         <div className="flex gap-1 justify-center mt-3">
-          {items.map((_, i) => <button key={i} onClick={() => setIdx(i)} className="h-1.5 rounded-full transition-all" style={{ width: i === idx ? 24 : 8, background: i === idx ? accent : "#d1d5db" }} />)}
+          {items.map((_, i) => <button key={i} type="button" aria-label={`Show testimonial ${i + 1}`} aria-current={i === idx} onClick={() => setIdx(i)} className="h-1.5 rounded-full transition-all" style={{ width: i === idx ? 24 : 8, background: i === idx ? accent : "#d1d5db" }} />)}
         </div>
       </div>
     );

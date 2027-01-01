@@ -1,3 +1,5 @@
+import { ListSkeleton } from "@/components/PageSkeleton";
+import { PageHeader } from "@/components/PageHeader";
 import { useEffect, useRef, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { Card } from "@/components/ui/card";
@@ -174,11 +176,10 @@ const SocialPosts = () => {
 
   return (
     <AppShell>
-      <div className="mb-8 flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold mb-1">Social posts</h1>
-          <p className="text-muted-foreground">Platform-tailored captions, generated from your testimonials.</p>
-        </div>
+      <PageHeader
+        title="Social posts"
+        description="Platform-tailored captions, generated from your testimonials."
+        actions={<>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-1" /> Generate</Button></DialogTrigger>
           <DialogContent>
@@ -211,13 +212,11 @@ const SocialPosts = () => {
             </form>
           </DialogContent>
         </Dialog>
-      </div>
+        </>}
+      />
   
         {loading ? (
-          <div className="flex flex-col items-center justify-center p-24 text-muted-foreground">
-            <Loader2 className="h-12 w-12 animate-spin mb-4 opacity-20" />
-            <p>Loading your social posts...</p>
-          </div>
+          <ListSkeleton rows={3} />
         ) : posts.length === 0 ? (
           <Card className="p-16 text-center text-muted-foreground">
             <KudoSpotIcon className="h-12 w-12 mx-auto mb-3 opacity-20" />
@@ -260,7 +259,7 @@ const SocialPosts = () => {
               width: 1080, height: 1080, padding: 80, boxSizing: "border-box",
               background: "linear-gradient(135deg, #faf5ff 0%, #ffffff 60%)",
               borderLeft: "12px solid #7C3AED", display: "flex", flexDirection: "column", justifyContent: "space-between",
-              fontFamily: "Inter, system-ui, sans-serif", color: "#1a1a2e",
+              fontFamily: "'Instrument Sans Variable', system-ui, sans-serif", color: "#1a1a2e",
             }}
           >
             <div>

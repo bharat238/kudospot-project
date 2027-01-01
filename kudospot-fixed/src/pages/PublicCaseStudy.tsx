@@ -1,3 +1,7 @@
+import { SearchX } from "lucide-react";
+import { Seo } from "@/components/Seo";
+import { PageSkeleton } from "@/components/PageSkeleton";
+import { StatusScreen } from "@/components/StatusScreen";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -20,11 +24,12 @@ const PublicCaseStudy = () => {
     })();
   }, [slug]);
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center text-muted-foreground">Loading…</div>;
-  if (!cs) return <div className="min-h-screen flex items-center justify-center text-muted-foreground">Case study not found.</div>;
+  if (loading) return <PageSkeleton />;
+  if (!cs) return <StatusScreen icon={SearchX} tone="error" title="Case study not found"><p>It may have been unpublished.</p></StatusScreen>;
 
   return (
     <article className="min-h-screen bg-background">
+      <Seo title={`${cs.title} | Case study`} description={(cs.challenge || cs.results || cs.title).slice(0, 155)} />
       <div className="max-w-3xl mx-auto px-6 py-16">
         <div className="flex items-center gap-2 text-xs font-semibold text-primary uppercase mb-4">
           <KudoSpotIcon className="h-3.5 w-3.5" /> Case study {cs.client_name && `· ${cs.client_name}`}
@@ -32,7 +37,7 @@ const PublicCaseStudy = () => {
         <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">{cs.title}</h1>
 
         {cs.pull_quote && (
-          <blockquote className="border-l-4 border-primary pl-6 my-10 text-2xl font-medium italic text-foreground/90">
+          <blockquote className="border-l-4 border-primary pl-6 my-10 text-2xl font-medium font-display text-foreground">
             "{cs.pull_quote}"
           </blockquote>
         )}

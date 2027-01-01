@@ -1,3 +1,6 @@
+import { PlanTable } from "@/components/site/PlanTable";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -6,23 +9,8 @@ import { ArrowRight, Zap, TrendingUp, Heart } from "lucide-react";
 const ForFreelancers = () => {
   return (
     <div className="min-h-screen bg-background">
-      {/* Nav */}
-      <header className="border-b border-border/60 bg-background/80 backdrop-blur sticky top-0 z-50">
-        <div className="container mx-auto flex h-16 items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 font-bold text-lg">
-            <img src="/kudospot-icon.svg" alt="KudoSpot" className="h-8 w-8" />
-            KudoSpot
-          </Link>
-          <div className="flex items-center gap-3">
-            <Link to="/login">
-              <Button variant="ghost" size="sm">Log in</Button>
-            </Link>
-            <Link to="/signup">
-              <Button size="sm">Get started</Button>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
+      <span id="main" tabIndex={-1} />
 
       {/* Hero */}
       <section className="bg-gradient-soft">
@@ -49,15 +37,15 @@ const ForFreelancers = () => {
           </div>
           <div className="hidden md:block">
             <Card className="p-6 shadow-elevated">
-              <div className="text-sm text-muted-foreground mb-2">Sample testimonial</div>
+              <div className="text-sm text-muted-foreground mb-2">Sample testimonial (not a real customer)</div>
               <p className="font-medium mb-4">
-                "Working with Alex was incredible. They understood my vision immediately and delivered results that exceeded expectations. I've recommended them to all my friends."
+                "Working with Alex was incredible. They understood my vision immediately and delivered results that exceeded expectations."
               </p>
               <div className="flex items-center gap-2">
                 <div className="h-8 w-8 rounded-full bg-primary/20" />
                 <div className="text-sm">
-                  <div className="font-semibold">Sarah Chen</div>
-                  <div className="text-xs text-muted-foreground">Startup Founder</div>
+                  <div className="font-semibold">Client name</div>
+                  <div className="text-xs text-muted-foreground">Their role</div>
                 </div>
               </div>
             </Card>
@@ -111,7 +99,7 @@ const ForFreelancers = () => {
                 {
                   icon: TrendingUp,
                   title: "2. AI polishes everything",
-                  desc: "Got a vague review? 'Great work!' becomes 'Sarah saw a 40% increase in leads after our collaboration.' AI rewrites make testimonials sound incredible while keeping them authentic.",
+                  desc: "Got a vague review? Short replies are reshaped into problem, work and result. Check the draft against the original and ask your client to approve it.",
                 },
                 {
                   icon: Heart,
@@ -147,7 +135,7 @@ const ForFreelancers = () => {
           {[
             { title: "Portfolio website", desc: "Add a 'Testimonials' section with embedded testimonial cards that load automatically." },
             { title: "LinkedIn social posts", desc: "Generate 3 different LinkedIn post variations from each testimonial. Share weekly." },
-            { title: "Email signature", desc: "Rotate featured testimonials in your email footer. Fresh social proof every message." },
+            { title: "Client approval", desc: "Send an approval link so your client confirms the wording before you publish it." },
             { title: "Case study pages", desc: "Turn detailed client work into polished case study landing pages. Link them in proposals." },
             { title: "Wall of Love", desc: "A beautiful public page showcasing all your client testimonials. Great for trust." },
             { title: "Export and repurpose", desc: "Export all testimonials as CSV. Use them in presentations, proposals, and pitch decks." },
@@ -160,48 +148,9 @@ const ForFreelancers = () => {
         </div>
       </section>
 
-      {/* Pricing for freelancers */}
-      <section className="bg-gradient-soft py-20">
-        <div className="container mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold mb-6">Simple pricing for freelancers</h2>
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <Card className="p-8">
-              <div className="text-2xl font-bold mb-2">Free</div>
-              <div className="text-sm text-muted-foreground mb-6">Forever</div>
-              <ul className="space-y-2 text-sm mb-6 text-left">
-                <li>✓ 10 testimonials</li>
-                <li>✓ 5 AI rewrites</li>
-                <li>✓ 1 widget</li>
-                <li>✓ Basic analytics</li>
-              </ul>
-              <Link to="/signup">
-                <Button variant="outline" className="w-full">
-                  Get started
-                </Button>
-              </Link>
-            </Card>
-            <Card className="p-8 border-primary bg-primary/5">
-              <div className="text-xs text-primary font-semibold mb-2">RECOMMENDED</div>
-              <div className="text-2xl font-bold mb-2">Starter</div>
-              <div className="text-sm text-muted-foreground mb-6">$29/month</div>
-              <ul className="space-y-2 text-sm mb-6 text-left">
-                <li>✓ Unlimited testimonials</li>
-                <li>✓ Unlimited AI rewrites</li>
-                <li>✓ 5 widgets</li>
-                <li>✓ 3 case studies</li>
-                <li>✓ Social post generator</li>
-              </ul>
-              <Link to="/signup">
-                <Button className="w-full">
-                  Start free trial
-                </Button>
-              </Link>
-            </Card>
-          </div>
-          <a href="/pricing" className="text-primary hover:underline text-sm">
-            See all plans →
-          </a>
-        </div>
+      <section className="container section">
+        <h2 className="mb-10 text-4xl font-bold">Pricing for freelancers</h2>
+        <PlanTable />
       </section>
 
       {/* CTA */}
@@ -215,27 +164,7 @@ const ForFreelancers = () => {
         </Link>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border/60 py-10 text-sm text-muted-foreground">
-        <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 font-medium text-foreground">
-            <img src="/kudospot-icon.svg" alt="KudoSpot" className="h-5 w-5" />
-            KudoSpot
-          </div>
-          <p className="text-xs">© {new Date().getFullYear()} KudoSpot. Built for founders who want proof that works.</p>
-          <div className="flex items-center gap-6 text-xs">
-            <Link to="/privacy" className="hover:text-foreground transition">
-              Privacy Policy
-            </Link>
-            <Link to="/terms" className="hover:text-foreground transition">
-              Terms of Service
-            </Link>
-            <a href="mailto:hello@kudospot.io" className="hover:text-foreground transition">
-              Contact
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };

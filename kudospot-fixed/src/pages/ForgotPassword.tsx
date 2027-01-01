@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card } from "@/components/ui/card";
+import { AuthLayout } from "@/components/AuthLayout";
 import { CheckCircle2, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 
@@ -25,13 +25,7 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-soft p-4">
-      <div className="w-full max-w-md">
-        <Link to="/" className="flex items-center justify-center gap-2 font-bold text-xl mb-8">
-          <img src="/kudospot-icon.svg" alt="KudoSpot" className="h-8 w-8" />
-          KudoSpot
-        </Link>
-        <Card className="p-8 shadow-elevated">
+    <AuthLayout>
           {sent ? (
             <div className="text-center">
               <div className="h-12 w-12 rounded-full bg-success/10 text-success flex items-center justify-center mx-auto mb-4">
@@ -52,7 +46,7 @@ const ForgotPassword = () => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                  <Input id="email" type="email" inputMode="email" autoComplete="email" enterKeyHint="next" value={email} onChange={(e) => setEmail(e.target.value)} required />
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
                   {loading ? "Sending…" : "Send reset link"}
@@ -65,9 +59,7 @@ const ForgotPassword = () => {
               </p>
             </>
           )}
-        </Card>
-      </div>
-    </div>
+    </AuthLayout>
   );
 };
 

@@ -1,88 +1,42 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
+import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { StatusScreen } from "@/components/StatusScreen";
+
+type State = "loading" | "success" | "already" | "error";
 
 const Approve = () => {
   const { token } = useParams();
-  const [state, setState] = useState<"loading"|"success"|"already"|"error">("loading");
+  const [state, setState] = useState<State>("loading");
   const [name, setName] = useState("");
+  const sent = useRef(false);
 
   useEffect(() => {
-    const approve = async () => {
-      try {
-        const { data, error } = await supabase
-          .from("testimonials")
-          .update({
-            status: "approved",
-            approval_status: "approved",
-            approved_at: new Date().toISOString(),
-          })
-          .eq("approval_token", token)
-          .select()
-          .single();
-
-        if (error || !data) {
-          setState("error");
-        } else {
-          setName(data.customer_name);
-          setState("success");
-        }
-      } catch {
-        setState("error");
-      }
-    };
-    if (token) approve();
+    if (!token || sent.current) return;
+    sent.current = true;
+    supabase.functions
+      .invoke("approve-testimonial", { body: { token } })
+      .then(({ data, error }) => {
+        if (error || !data?.success) { setState("error"); return; }
+        setName(data.customer_name ?? "");
+        setState(data.already_approved ? "already" : "success");
+      })
+      .catch(() => setState("error"));
   }, [token]);
 
+  if (state === "loading") return <StatusScreen icon={Loader2} busy title="Recording your approval" />;
+  if (state === "error") {
+    return (
+      <StatusScreen icon={XCircle} tone="error" title="This link did not work">
+        <p>It may be invalid or expired. Please ask the business for a new one.</p>
+      </StatusScreen>
+    );
+  }
   return (
-    <div style={{minHeight:"100vh",display:"flex",alignItems:"center", 
-    justifyContent:"center",background:"#faf5ff"}}>
-      <div style={{textAlign:"center",padding:"48px 32px",background:"white", 
-      borderRadius:"16px",boxShadow:"0 4px 24px rgba(124,58,237,0.08)", 
-      maxWidth:"480px",width:"100%"}}>
-        {state === "loading" && (
-          <>
-            <div style={{fontSize:"48px",marginBottom:"16px"}}>⏳</div>
-            <h2 style={{color:"#7C3AED"}}>Processing your approval...</h2>
-          </>
-        )}
-        {state === "success" && (
-          <>
-            <div style={{fontSize:"64px",marginBottom:"16px"}}>✅</div>
-            <h2 style={{color:"#7C3AED",marginBottom:"12px"}}>
-            Thank you, {name}!</h2>
-            <p style={{color:"#666",lineHeight:"1.6"}}>
-            Your testimonial has been approved and will be published soon. 
-            We really appreciate your kind words!</p>
-          </>
-        )}
-        {state === "already" && (
-          <>
-            <div style={{fontSize:"64px",marginBottom:"16px"}}>👍</div>
-            <h2 style={{color:"#7C3AED",marginBottom:"12px"}}>
-            Already approved!</h2>
-            <p style={{color:"#666"}}>
-            You already approved this testimonial. Thank you, {name}!</p>
-          </>
-        )}
-        {state === "error" && (
-          <>
-            <div style={{fontSize:"64px",marginBottom:"16px"}}>❌</div>
-            <h2 style={{color:"#E24B4A",marginBottom:"12px"}}>
-            Invalid link</h2>
-            <p style={{color:"#666"}}>
-            This approval link is invalid or has expired. 
-            Please contact the business directly.</p>
-          </>
-        )}
-        <div style={{marginTop:"32px"}}>
-          <img src="/favicon.ico" style={{height:"24px",opacity:0.4}} 
-          alt="KudoSpot" />
-          <p style={{color:"#bbb",fontSize:"12px",marginTop:"8px"}}>
-          Powered by KudoSpot</p>
-        </div>
-      </div>
-    </div>
+    <StatusScreen icon={CheckCircle2} title={state === "already" ? "Already approved" : `Thank you${name ? `, ${name}` : ""}`}>
+      <p>{state === "already" ? "You approved this testimonial earlier. Nothing else to do." : "Your testimonial is approved and can now be published."}</p>
+    </StatusScreen>
   );
 };
 

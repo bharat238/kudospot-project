@@ -1,41 +1,12 @@
-import { Link, useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import KudoSpotIcon from "@/components/KudoSpotIcon";
-import { useAuth } from "@/contexts/AuthContext";
-import { ChevronLeft } from "lucide-react";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 
 export default function Privacy() {
-  const { user } = useAuth();
-  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b py-4 px-6 flex items-center gap-4 justify-between">
-        <div className="flex items-center gap-4">
-          <Link to="/">
-            <Button variant="ghost" size="sm" className="gap-2">
-              <KudoSpotIcon className="h-4 w-4" /> KudoSpot
-            </Button>
-          </Link>
-          <span className="text-muted-foreground text-sm">/ Privacy Policy</span>
-        </div>
-        {user ? (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              if (window.history.length > 1) {
-                navigate(-1);
-              } else {
-                navigate("/dashboard");
-              }
-            }}
-          >
-            <ChevronLeft className="h-4 w-4 mr-1" />
-            Back
-          </Button>
-        ) : null}
-      </header>
+      <SiteHeader />
+      <span id="main" tabIndex={-1} />
       <main className="max-w-3xl mx-auto py-12 px-6">
         <h1 className="text-3xl font-bold mb-2">Privacy Policy</h1>
         <p className="text-muted-foreground mb-10 text-sm">Last updated: {new Date().toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}</p>
@@ -74,9 +45,7 @@ export default function Privacy() {
           </section>
         </div>
       </main>
-      <footer className="border-t py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} KudoSpot · <Link to="/terms" className="hover:underline">Terms</Link>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card } from "@/components/ui/card";
+import { AuthLayout } from "@/components/AuthLayout";
 import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 
@@ -77,13 +77,7 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-soft p-4">
-      <div className="w-full max-w-md">
-        <Link to="/" className="flex items-center justify-center gap-2 font-bold text-xl mb-8">
-          <img src="/kudospot-icon.svg" alt="KudoSpot" className="h-8 w-8" />
-          KudoSpot
-        </Link>
-        <Card className="p-8 shadow-elevated">
+    <AuthLayout>
           {!readyToReset && !error ? (
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Verifying your reset link…</p>
@@ -108,6 +102,7 @@ const ResetPassword = () => {
                   <Input
                     id="password"
                     type="password"
+                    autoComplete="new-password"
                     minLength={8}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -120,6 +115,7 @@ const ResetPassword = () => {
                   <Input
                     id="confirmPassword"
                     type="password"
+                    autoComplete="new-password"
                     minLength={8}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -133,9 +129,7 @@ const ResetPassword = () => {
               </form>
             </>
           )}
-        </Card>
-      </div>
-    </div>
+    </AuthLayout>
   );
 };
 
