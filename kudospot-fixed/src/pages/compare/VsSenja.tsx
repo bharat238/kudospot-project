@@ -1,3 +1,5 @@
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Check, X, ArrowRight } from "lucide-react";
@@ -10,7 +12,7 @@ const comparisonData = [
   { feature: "Widget embed", kudospot: true, senja: true },
   { feature: "Wall of Love", kudospot: true, senja: true },
   { feature: "Razorpay (India payments)", kudospot: true, senja: false },
-  { feature: "Video testimonials", kudospot: true, senja: true },
+  { feature: "Video testimonials", kudospot: "Coming soon", senja: true },
   { feature: "CSV export", kudospot: true, senja: "Coming soon" },
   { feature: "Analytics dashboard", kudospot: true, senja: true },
   { feature: "Platform imports", kudospot: "Coming soon", senja: true },
@@ -20,23 +22,8 @@ const comparisonData = [
 const VsSenja = () => {
   return (
     <div className="min-h-screen bg-background">
-      {/* Nav */}
-      <header className="border-b border-border/60 bg-background/80 backdrop-blur sticky top-0 z-50">
-        <div className="container mx-auto flex h-16 items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 font-bold text-lg">
-            <img src="/kudospot-icon.svg" alt="KudoSpot" className="h-8 w-8" />
-            KudoSpot
-          </Link>
-          <div className="flex items-center gap-3">
-            <Link to="/login">
-              <Button variant="ghost" size="sm">Log in</Button>
-            </Link>
-            <Link to="/signup">
-              <Button size="sm">Get started</Button>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
+      <span id="main" tabIndex={-1} />
 
       {/* Header */}
       <section className="bg-gradient-soft">
@@ -45,7 +32,7 @@ const VsSenja = () => {
             KudoSpot vs Senja
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Compare features, pricing, and find out why founders choose KudoSpot for their testimonial needs.
+            Compare features, pricing, and see which one fits your testimonial needs.
           </p>
         </div>
       </section>
@@ -111,7 +98,7 @@ const VsSenja = () => {
               <h3 className="font-semibold text-lg mb-4">If you need</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>• <strong>Broad integrations:</strong> Senja connects to more platforms</li>
-                <li>• <strong>Video testimonials:</strong> Both support them, Senja has more options</li>
+                <li>• <strong>Video testimonials:</strong> Senja supports them today; KudoSpot does not yet</li>
                 <li>• <strong>Established ecosystem:</strong> Senja has been around longer</li>
               </ul>
             </div>
@@ -130,27 +117,7 @@ const VsSenja = () => {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border/60 py-10 text-sm text-muted-foreground">
-        <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 font-medium text-foreground">
-            <img src="/kudospot-icon.svg" alt="KudoSpot" className="h-5 w-5" />
-            KudoSpot
-          </div>
-          <p className="text-xs">© {new Date().getFullYear()} KudoSpot. Built for founders who want proof that works.</p>
-          <div className="flex items-center gap-6 text-xs">
-            <Link to="/privacy" className="hover:text-foreground transition">
-              Privacy Policy
-            </Link>
-            <Link to="/terms" className="hover:text-foreground transition">
-              Terms of Service
-            </Link>
-            <a href="mailto:hello@kudospot.io" className="hover:text-foreground transition">
-              Contact
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };

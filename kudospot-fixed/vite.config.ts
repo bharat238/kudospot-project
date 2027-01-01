@@ -20,6 +20,8 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     chunkSizeWarningLimit: 600,
+    // CSP font-src is 'self' only: never inline fonts as data: URIs.
+    assetsInlineLimit: 0,
     rollupOptions: {
       output: {
         manualChunks: {
@@ -27,8 +29,6 @@ export default defineConfig(({ mode }) => ({
           "ui-vendor": ["@radix-ui/react-dialog", "@radix-ui/react-dropdown-menu", "@radix-ui/react-select", "@radix-ui/react-tabs", "@radix-ui/react-toast"],
           "query-vendor": ["@tanstack/react-query"],
           "supabase-vendor": ["@supabase/supabase-js"],
-          "chart-vendor": ["recharts"],
-          "pdf-vendor": ["html2canvas", "jspdf"],
           "form-vendor": ["react-hook-form", "@hookform/resolvers", "zod"],
         },
       },

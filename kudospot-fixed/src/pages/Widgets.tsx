@@ -1,3 +1,5 @@
+import { ListSkeleton } from "@/components/PageSkeleton";
+import { PageHeader } from "@/components/PageHeader";
 import { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { Card } from "@/components/ui/card";
@@ -34,6 +36,8 @@ const Widgets = () => {
   const blank = { widget_name: "", widget_type: "wall", testimonial_ids: [] as string[], campaign: "" as string, settings: { primary_color: "#7C3AED", radius: 12 } };
   const [form, setForm] = useState<any>(blank);
 
+  const [fetching, setFetching] = useState(true);
+
   const load = async () => {
     if (!user) return;
     const [{ data: w }, { data: t }] = await Promise.all([
@@ -41,6 +45,7 @@ const Widgets = () => {
       supabase.from("testimonials").select("id, customer_name, approved_text, ai_rewritten_text, original_text, rating").eq("user_id", user.id).eq("status", "approved"),
     ]);
     setWidgets(w || []); setTestimonials(t || []);
+    setFetching(false);
   };
   useEffect(() => { load(); }, [user]);
 
@@ -65,11 +70,10 @@ const Widgets = () => {
 
   return (
     <AppShell>
-      <div className="mb-8 flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold mb-1">Widgets</h1>
-          <p className="text-muted-foreground">Drop testimonials onto any website.</p>
-        </div>
+      <PageHeader
+        title="Widgets"
+        description="Drop testimonials onto any website."
+        actions={<>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-1" /> New widget</Button></DialogTrigger>
           <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
@@ -161,9 +165,10 @@ const Widgets = () => {
             </form>
           </DialogContent>
         </Dialog>
-      </div>
+        </>}
+      />
 
-      {widgets.length === 0 ? (
+      {fetching ? <ListSkeleton rows={3} /> : widgets.length === 0 ? (
         <Card className="p-16 text-center text-muted-foreground">No widgets yet.</Card>
       ) : (
         <div className="grid gap-4">

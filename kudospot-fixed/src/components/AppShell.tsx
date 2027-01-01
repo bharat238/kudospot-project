@@ -19,7 +19,7 @@ const nav = [
 
 const Logo = () => (
   <div className="flex items-center gap-2 font-bold">
-    <img src="/kudospot-icon.svg" alt="KudoSpot" className="h-8 w-8" />
+    <img src="/kudospot-icon.svg" alt="" width={32} height={32} className="h-8 w-8" />
     KudoSpot
   </div>
 );
@@ -32,7 +32,7 @@ const SidebarContent = ({ onNavigate }: { onNavigate?: () => void }) => {
       <div className="p-5 border-b border-sidebar-border">
         <Logo />
       </div>
-      <nav className="p-3 flex-1 space-y-1 overflow-y-auto">
+      <nav aria-label="App" className="p-3 flex-1 space-y-1 overflow-y-auto">
         {nav.map((n) => (
           <NavLink
             key={n.to}
@@ -76,7 +76,8 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex w-full bg-secondary/30">
+    <div className="flex min-h-[100dvh] w-full bg-background">
+      <a href="#main" className="skip-link">Skip to content</a>
       {/* Desktop sidebar */}
       <aside className="hidden md:flex w-60 bg-sidebar border-r border-sidebar-border flex-col fixed h-screen">
         <SidebarContent />
@@ -97,7 +98,9 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
         </Sheet>
       </header>
 
-      <main className="flex-1 md:ml-60 p-4 md:p-8 max-w-6xl pt-20 md:pt-8 overflow-x-hidden min-w-0">{children}</main>
+      <main id="main" tabIndex={-1} className="min-w-0 flex-1 overflow-x-hidden p-5 pt-20 md:ml-60 md:p-8">
+        <div className="mx-auto w-full max-w-[1200px]">{children}</div>
+      </main>
     </div>
   );
 };

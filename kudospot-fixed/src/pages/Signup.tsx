@@ -1,10 +1,11 @@
+import { MailCheck } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card } from "@/components/ui/card";
+import { AuthLayout } from "@/components/AuthLayout";
 import { toast } from "sonner";
 
 const GoogleIcon = () => (
@@ -75,16 +76,10 @@ const Signup = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-soft p-4">
-      <div className="w-full max-w-md">
-        <Link to="/" className="flex items-center justify-center gap-2 font-bold text-xl mb-8">
-          <img src="/kudospot-icon.svg" alt="KudoSpot" className="h-8 w-8" />
-          KudoSpot
-        </Link>
-        <Card className="p-8 shadow-elevated">
+    <AuthLayout>
           {justSignedUp ? (
             <div className="text-center space-y-4">
-              <div className="text-4xl mb-2">📧</div>
+              <MailCheck aria-hidden="true" className="mx-auto h-10 w-10 text-primary" />
               <h1 className="text-2xl font-bold">Verify your email</h1>
               <p className="text-muted-foreground">
                 We sent a verification link to <span className="font-medium text-foreground">{email}</span>.
@@ -112,19 +107,19 @@ const Signup = () => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <Label htmlFor="fullName">Your name</Label>
-                  <Input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
+                  <Input id="fullName" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
                 </div>
                 <div>
                   <Label htmlFor="businessName">Business name</Label>
-                  <Input id="businessName" value={businessName} onChange={(e) => setBusinessName(e.target.value)} required />
+                  <Input id="businessName" autoComplete="organization" value={businessName} onChange={(e) => setBusinessName(e.target.value)} required />
                 </div>
                 <div>
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                  <Input id="email" type="email" inputMode="email" autoComplete="email" enterKeyHint="next" value={email} onChange={(e) => setEmail(e.target.value)} required />
                 </div>
                 <div>
                   <Label htmlFor="password">Password</Label>
-                  <Input id="password" type="password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required />
+                  <Input id="password" type="password" autoComplete="new-password" enterKeyHint="go" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required />
                   <p className="text-xs text-muted-foreground mt-1">At least 8 characters, with a letter and a number.</p>
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
@@ -136,9 +131,7 @@ const Signup = () => {
               </p>
             </>
           )}
-        </Card>
-      </div>
-    </div>
+    </AuthLayout>
   );
 };
 

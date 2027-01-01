@@ -1,16 +1,15 @@
 User-agent: *
 Allow: /
-Allow: /collect/
-Allow: /case-studies/
-Allow: /embed/
 Disallow: /dashboard
 Disallow: /testimonials
+Disallow: /collect$
 Disallow: /widgets
+Disallow: /case-studies$
 Disallow: /social-posts
 Disallow: /analytics
 Disallow: /settings
 Disallow: /upgrade
-Disallow: /collect$
 Disallow: /approve/
+Disallow: /decline/
 
-Sitemap: https://kudospot.io/sitemap.xml
+Sitemap: https://kudospot.pages.dev/sitemap.xml

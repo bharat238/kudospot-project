@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/PageHeader";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AppShell } from "@/components/AppShell";
@@ -86,10 +87,7 @@ const Settings = () => {
 
   return (
     <AppShell>
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-1">Settings</h1>
-        <p className="text-muted-foreground">Profile, branding, and billing.</p>
-      </div>
+      <PageHeader title="Settings" description="Profile, branding, and billing." />
 
       <div className="max-w-2xl space-y-6">
         {/* Profile Section */}

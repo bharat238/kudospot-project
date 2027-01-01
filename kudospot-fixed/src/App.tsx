@@ -1,3 +1,6 @@
+import { lazy, Suspense } from "react";
+import { RouteSeo } from "@/components/Seo";
+import { PageSkeleton } from "@/components/PageSkeleton";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -7,35 +10,36 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import ScrollToTop from "./components/ScrollToTop";
 import Landing from "./pages/Landing";
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
-import ForgotPassword from "./pages/ForgotPassword";
-import ResetPassword from "./pages/ResetPassword";
-import Dashboard from "./pages/Dashboard";
-import Testimonials from "./pages/Testimonials";
-import Settings from "./pages/Settings";
-import Collect from "./pages/Collect";
-import Widgets from "./pages/Widgets";
-import CaseStudies from "./pages/CaseStudies";
-import SocialPosts from "./pages/SocialPosts";
-import Analytics from "./pages/Analytics";
-import Upgrade from "./pages/Upgrade";
-import PublicForm from "./pages/PublicForm";
-import Approve from "./pages/Approve";
-import Decline from "./pages/Decline";
-import Embed from "./pages/Embed";
-import PublicCaseStudy from "./pages/PublicCaseStudy";
-import WallOfLove from "./pages/WallOfLove";
-import NotFound from "./pages/NotFound.tsx";
-import Privacy from "./pages/Privacy";
-import Terms from "./pages/Terms";
-import Pricing from "./pages/Pricing";
-import Affiliates from "./pages/Affiliates";
-import Contact from "./pages/Contact";
-import Changelog from "./pages/Changelog";
-import Help from "./pages/Help";
-import VsSenja from "./pages/compare/VsSenja";
-import ForFreelancers from "./pages/for/Freelancers";
+
+const Login = lazy(() => import("./pages/Login"));
+const Signup = lazy(() => import("./pages/Signup"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Testimonials = lazy(() => import("./pages/Testimonials"));
+const Settings = lazy(() => import("./pages/Settings"));
+const Collect = lazy(() => import("./pages/Collect"));
+const Widgets = lazy(() => import("./pages/Widgets"));
+const CaseStudies = lazy(() => import("./pages/CaseStudies"));
+const SocialPosts = lazy(() => import("./pages/SocialPosts"));
+const Analytics = lazy(() => import("./pages/Analytics"));
+const Upgrade = lazy(() => import("./pages/Upgrade"));
+const PublicForm = lazy(() => import("./pages/PublicForm"));
+const Approve = lazy(() => import("./pages/Approve"));
+const Decline = lazy(() => import("./pages/Decline"));
+const Embed = lazy(() => import("./pages/Embed"));
+const PublicCaseStudy = lazy(() => import("./pages/PublicCaseStudy"));
+const WallOfLove = lazy(() => import("./pages/WallOfLove"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const Affiliates = lazy(() => import("./pages/Affiliates"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Changelog = lazy(() => import("./pages/Changelog"));
+const Help = lazy(() => import("./pages/Help"));
+const VsSenja = lazy(() => import("./pages/compare/VsSenja"));
+const ForFreelancers = lazy(() => import("./pages/for/Freelancers"));
 
 const queryClient = new QueryClient();
 
@@ -47,6 +51,8 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <ScrollToTop />
+          <RouteSeo />
+          <Suspense fallback={<PageSkeleton />}>
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
@@ -79,6 +85,7 @@ const App = () => (
             <Route path="/for/freelancers" element={<ForFreelancers />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

@@ -1,3 +1,5 @@
+import { ListSkeleton } from "@/components/PageSkeleton";
+import { PageHeader } from "@/components/PageHeader";
 import { useEffect, useRef, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { Card } from "@/components/ui/card";
@@ -101,10 +103,13 @@ const Collect = () => {
   const csvInputRef = useRef<HTMLInputElement>(null);
 
   // ── loaders ────────────────────────────────────────────────────────────
+  const [fetching, setFetching] = useState(true);
+
   const loadForms = async () => {
     if (!user) return;
     const { data } = await supabase.from("collection_forms").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
     setForms(data || []);
+    setFetching(false);
   };
 
   const loadSequences = async () => {
@@ -303,10 +308,7 @@ const Collect = () => {
   // ────────────────────────────────────────────────────────────────────────
   return (
     <AppShell>
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-1">Collect</h1>
-        <p className="text-muted-foreground">Forms, email sequences, and outreach — all in one place.</p>
-      </div>
+      <PageHeader title="Collect" description="Forms, email sequences, and outreach — all in one place." />
 
       <Tabs defaultValue="forms">
         <TabsList className="mb-6">
@@ -397,7 +399,7 @@ const Collect = () => {
             </Dialog>
           </div>
 
-          {forms.length === 0 ? (
+          {fetching ? <ListSkeleton rows={3} /> : forms.length === 0 ? (
             <Card className="p-16 text-center text-muted-foreground">No forms yet. Create one to start collecting.</Card>
           ) : (
             <div className="grid gap-4">

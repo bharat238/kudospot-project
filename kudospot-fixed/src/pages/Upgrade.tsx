@@ -1,3 +1,5 @@
+import { PageHeader } from "@/components/PageHeader";
+import { PLANS } from "@/lib/plans";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { Card } from "@/components/ui/card";
@@ -10,33 +12,6 @@ import { Check, Zap, Loader2, Star } from "lucide-react";
 declare global {
   interface Window { Razorpay: any; }
 }
-
-const PLANS = [
-  {
-    id: "free",
-    name: "Free",
-    price: "₹0",
-    period: "forever",
-    highlight: false,
-    features: ["10 testimonials", "5 AI rewrites", "1 widget", "0 case studies"],
-  },
-  {
-    id: "starter",
-    name: "Starter",
-    price: "₹499",
-    period: "/month",
-    highlight: true,
-    features: ["Unlimited testimonials", "Unlimited AI rewrites", "5 widgets", "3 case studies", "Social post generator", "Email approval flow"],
-  },
-  {
-    id: "pro",
-    name: "Pro",
-    price: "₹1,299",
-    period: "/month",
-    highlight: false,
-    features: ["Everything in Starter", "Unlimited widgets", "Unlimited case studies", "PNG social graphics", "Priority support"],
-  },
-];
 
 export default function Upgrade() {
   const { user } = useAuth();
@@ -90,7 +65,7 @@ export default function Upgrade() {
         description: `${planId.charAt(0).toUpperCase() + planId.slice(1)} Plan – Monthly`,
         order_id: data.order_id,
         prefill: { email: user.email },
-        theme: { color: "#7C3AED" },
+        theme: { color: "#6D28D9" },
         handler: async (response: any) => {
           const { error: verifyError, data: verifyData } = await supabase.functions.invoke("verify-razorpay-payment", {
             body: {
@@ -105,7 +80,7 @@ export default function Upgrade() {
             toast.error("Payment verification failed. Contact support.");
           } else {
             setCurrentPlan(planId);
-            toast.success(`🎉 Upgraded to ${planId}! Enjoy your new features.`);
+            toast.success(`Upgraded to ${planId}! Enjoy your new features.`);
           }
           setLoadingPlan(null);
         },
@@ -127,10 +102,7 @@ export default function Upgrade() {
 
   return (
     <AppShell>
-      <div className="mb-8 text-center max-w-2xl mx-auto">
-        <h1 className="text-3xl font-bold mb-2">Choose your plan</h1>
-        <p className="text-muted-foreground">Upgrade to unlock unlimited testimonials, AI rewrites, and powerful features.</p>
-      </div>
+      <PageHeader title="Choose your plan" description="Upgrade to unlock unlimited testimonials, AI rewrites, and powerful features." />
 
       <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
         {PLANS.map((plan) => {

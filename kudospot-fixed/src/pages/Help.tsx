@@ -1,8 +1,7 @@
-import { Link, useNavigate } from "react-router-dom";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { useAuth } from "@/contexts/AuthContext";
-import { ChevronLeft } from "lucide-react";
 
 const categories = [
   {
@@ -39,7 +38,7 @@ const categories = [
       },
       {
         q: "How do customer approvals work?",
-        a: "When a testimonial is submitted, the customer receives an email with a link to approve it before it goes live. They can edit, add a photo, or decline with a reason.",
+        a: "From a testimonial you can send the customer an approval link. When they open it, they confirm the wording before you publish.",
       },
     ],
   },
@@ -60,7 +59,7 @@ const categories = [
       },
       {
         q: "Do you offer refunds?",
-        a: "Yes, we offer a 14-day money-back guarantee for Starter and Pro plans. If you're not satisfied, just reach out.",
+        a: "Charges are non-refundable except where required by law. You can cancel any time from Settings.",
       },
       {
         q: "Can I change plans anytime?",
@@ -71,47 +70,11 @@ const categories = [
 ];
 
 const Help = () => {
-  const { user } = useAuth();
-  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Nav */}
-      <header className="border-b border-border/60 bg-background/80 backdrop-blur sticky top-0 z-50">
-        <div className="container mx-auto flex h-16 items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 font-bold text-lg">
-            <img src="/kudospot-icon.svg" alt="KudoSpot" className="h-8 w-8" />
-            KudoSpot
-          </Link>
-          <div className="flex items-center gap-3">
-            {user ? (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  if (window.history.length > 1) {
-                    navigate(-1);
-                  } else {
-                    navigate("/dashboard");
-                  }
-                }}
-              >
-                <ChevronLeft className="h-4 w-4 mr-1" />
-                Back
-              </Button>
-            ) : (
-              <>
-                <Link to="/login">
-                  <Button variant="ghost" size="sm">Log in</Button>
-                </Link>
-                <Link to="/signup">
-                  <Button size="sm">Get started</Button>
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
+      <span id="main" tabIndex={-1} />
 
       {/* Header */}
       <section className="bg-gradient-soft">
@@ -162,27 +125,7 @@ const Help = () => {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border/60 py-10 text-sm text-muted-foreground">
-        <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 font-medium text-foreground">
-            <img src="/kudospot-icon.svg" alt="KudoSpot" className="h-5 w-5" />
-            KudoSpot
-          </div>
-          <p className="text-xs">© {new Date().getFullYear()} KudoSpot. Built for founders who want proof that works.</p>
-          <div className="flex items-center gap-6 text-xs">
-            <Link to="/privacy" className="hover:text-foreground transition">
-              Privacy Policy
-            </Link>
-            <Link to="/terms" className="hover:text-foreground transition">
-              Terms of Service
-            </Link>
-            <a href="mailto:hello@kudospot.io" className="hover:text-foreground transition">
-              Contact
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };

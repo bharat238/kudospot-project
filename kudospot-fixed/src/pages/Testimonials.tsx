@@ -1,4 +1,7 @@
-import { useEffect, useState } from "react";
+import { StarInput } from "@/components/StarRating";
+import { ListSkeleton } from "@/components/PageSkeleton";
+import { PageHeader } from "@/components/PageHeader";
+import { useEffect, useRef, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -39,6 +42,18 @@ const Testimonials = () => {
   // form state
   const [form, setForm] = useState({ customer_name: "", customer_role: "", customer_company: "", customer_email: "", original_text: "", rating: 5 });
   const [formErrors, setFormErrors] = useState<{ customer_name?: string; original_text?: string }>({});
+
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (e.key !== "/" || el.closest("input, textarea, select, [contenteditable], [role=dialog]")) return;
+      e.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const load = async () => {
     if (!user) return;
@@ -227,7 +242,8 @@ const Testimonials = () => {
       }
       const { data, error } = await supabase.from("approval_tokens").insert({ testimonial_id: t.id, user_id: user.id, campaign: t.campaign || null }).select("token").single();
       if (error) throw error;
-      const url = `${window.location.origin}/approve/${data.token}`;
+      // approve-testimonial resolves testimonials.approval_token, not the history row.
+      const url = `${window.location.origin}/approve/${t.approval_token ?? data.token}`;
       await navigator.clipboard.writeText(url);
       trackEvent({ user_id: user.id, event_type: "approval_sent", entity_id: t.id, entity_type: "approval", campaign: t.campaign });
       if (!opts?.silent) {
@@ -236,7 +252,7 @@ const Testimonials = () => {
         } else if (!t.ai_rewritten_text) {
           toast.success("Approval link copied. Run AI Rewrite first for best results.");
         } else {
-          toast.success(opts?.resend ? "Fresh link copied — old one invalidated" : "Approval link copied — share it with your customer");
+          toast.success(opts?.resend ? "Link copied again" : "Approval link copied — share it with your customer");
         }
       }
       load();
@@ -344,11 +360,10 @@ const Testimonials = () => {
 
   return (
     <AppShell>
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-3xl font-bold mb-1">Testimonials</h1>
-          <p className="text-muted-foreground">Collect, rewrite, approve.</p>
-        </div>
+      <PageHeader
+        title="Testimonials"
+        description="Collect, rewrite, approve."
+        actions={<>
         <div className="flex gap-2">
           <Button variant="outline" onClick={exportCSV} disabled={filtered.length === 0}>
             <Download className="h-4 w-4 mr-1" /> Export CSV
@@ -380,9 +395,9 @@ const Testimonials = () => {
                           setFormErrors(prev => ({ ...prev, customer_name: undefined }));
                         }
                       }} 
-                      className={formErrors.customer_name ? "border-red-500" : ""}
+                      className={formErrors.customer_name ? "border-destructive" : ""}
                     />
-                    {formErrors.customer_name && <p className="text-sm text-red-500 mt-1">{formErrors.customer_name}</p>}
+                    {formErrors.customer_name && <p className="text-sm text-destructive mt-1">{formErrors.customer_name}</p>}
                   </div>
                   <div><Label>Role</Label><Input value={form.customer_role} onChange={(e) => setForm({ ...form, customer_role: e.target.value })} /></div>
                 </div>
@@ -398,12 +413,8 @@ const Testimonials = () => {
                   <p className="text-xs text-muted-foreground mt-1">Add email to send automatic approval requests</p>
                 </div>
                 <div><Label>Rating</Label>
-                  <div className="flex gap-1 mt-1">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <button type="button" key={n} onClick={() => setForm({ ...form, rating: n })}>
-                        <Star className={`h-6 w-6 ${n <= form.rating ? "fill-warning text-warning" : "text-muted"}`} />
-                      </button>
-                    ))}
+                  <div className="mt-1">
+                    <StarInput label="Rating" value={form.rating} onChange={(n) => setForm({ ...form, rating: n })} />
                   </div>
                 </div>
                 <div>
@@ -419,19 +430,20 @@ const Testimonials = () => {
                       }
                     }} 
                     placeholder="Paste the original testimonial here…" 
-                    className={formErrors.original_text ? "border-red-500" : ""}
+                    className={formErrors.original_text ? "border-destructive" : ""}
                   />
-                  {formErrors.original_text && <p className="text-sm text-red-500 mt-1">{formErrors.original_text}</p>}
+                  {formErrors.original_text && <p className="text-sm text-destructive mt-1">{formErrors.original_text}</p>}
                 </div>
                 <Button type="submit" className="w-full">{editing ? "Save changes" : "Add"}</Button>
               </form>
             </DialogContent>
           </Dialog>
         </div>
-      </div>
+        </>}
+      />
 
       <div className="flex flex-col md:flex-row gap-4 mb-6">
-        <Tabs value={filter} onValueChange={setFilter} className="flex-1">
+        <Tabs value={filter} onValueChange={setFilter} className="min-w-0 flex-1">
           <div className="overflow-x-auto">
             <TabsList>
               <TabsTrigger value="all">All ({items.length})</TabsTrigger>
@@ -445,7 +457,11 @@ const Testimonials = () => {
         <div className="relative w-full md:w-64">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search testimonials..."
+            ref={searchRef}
+            type="search"
+            enterKeyHint="search"
+            aria-label="Search testimonials"
+            placeholder="Search testimonials (press /)"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9"
@@ -466,24 +482,7 @@ const Testimonials = () => {
       )}
 
       {pageLoading ? (
-        <div className="grid md:grid-cols-2 gap-4">
-          {[...Array(4)].map((_, i) => (
-            <Card key={i} className="p-5 animate-pulse">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="h-10 w-10 rounded-full bg-muted" />
-                <div className="flex-1 space-y-2">
-                  <div className="h-3 bg-muted rounded w-1/3" />
-                  <div className="h-2.5 bg-muted rounded w-1/4" />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <div className="h-2.5 bg-muted rounded w-full" />
-                <div className="h-2.5 bg-muted rounded w-4/5" />
-                <div className="h-2.5 bg-muted rounded w-3/5" />
-              </div>
-            </Card>
-          ))}
-        </div>
+        <ListSkeleton rows={4} />
       ) : filtered.length === 0 ? (
         <Card className="p-16 text-center text-muted-foreground">
           <KudoSpotIcon className="h-12 w-12 mx-auto mb-3 opacity-20" />
@@ -492,9 +491,9 @@ const Testimonials = () => {
       ) : (
         <div className="grid md:grid-cols-2 gap-4">
           {filtered.map((t) => (
-            <Card key={t.id} className="p-5 cursor-pointer hover:shadow-card transition relative" onClick={() => setActive(t)}>
+            <Card key={t.id} className="p-5 cursor-pointer hover:shadow-card transition relative" onClick={() => setActive(t)} role="button" tabIndex={0} aria-label={`Open testimonial from ${t.customer_name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setActive(t); } }}>
               <div className="absolute top-3 right-3" onClick={(e) => e.stopPropagation()}>
-                <Checkbox checked={selected.has(t.id)} onCheckedChange={() => toggleSelect(t.id)} />
+                <Checkbox aria-label={`Select testimonial from ${t.customer_name}`} checked={selected.has(t.id)} onCheckedChange={() => toggleSelect(t.id)} />
               </div>
               <div className="flex items-start gap-3 mb-3 pr-8">
                 <div className="h-10 w-10 rounded-full bg-primary-light text-primary font-semibold flex items-center justify-center">{t.customer_name?.[0]?.toUpperCase()}</div>
@@ -665,7 +664,7 @@ const ApprovalWorkflow = ({ testimonial, onResend, onCopy, isSending }: { testim
             </Button>
           )}
           {tokens[0] && (
-            <Button size="sm" variant="ghost" onClick={() => { navigator.clipboard.writeText(`${window.location.origin}/approve/${tokens[0].token}`); toast.success("Latest link copied"); }} disabled={isSending}>
+            <Button size="sm" variant="ghost" onClick={() => { navigator.clipboard.writeText(`${window.location.origin}/approve/${testimonial.approval_token ?? tokens[0].token}`); toast.success("Latest link copied"); }} disabled={isSending}>
               <Copy className="h-3.5 w-3.5 mr-1" /> Copy latest
             </Button>
           )}

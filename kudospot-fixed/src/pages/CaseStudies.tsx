@@ -1,3 +1,5 @@
+import { ListSkeleton } from "@/components/PageSkeleton";
+import { PageHeader } from "@/components/PageHeader";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { Card } from "@/components/ui/card";
@@ -33,6 +35,8 @@ const CaseStudies = () => {
   const [active, setActive] = useState<Tables<"case_studies"> | null>(null);
   const [form, setForm] = useState({ client_name: "", context: "", campaign: "", testimonial_ids: [] as string[] });
 
+  const [fetching, setFetching] = useState(true);
+
   const load = async () => {
     if (!user) return;
     const [{ data: cs }, { data: t }] = await Promise.all([
@@ -40,6 +44,7 @@ const CaseStudies = () => {
       supabase.from("testimonials").select("id, customer_name, approved_text, ai_rewritten_text, original_text").eq("user_id", user.id).eq("status", "approved"),
     ]);
     setItems(cs || []); setTestimonials(t || []);
+    setFetching(false);
   };
   useEffect(() => { load(); }, [user]);
 
@@ -111,11 +116,10 @@ const CaseStudies = () => {
 
   return (
     <AppShell>
-      <div className="mb-8 flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold mb-1">Case studies</h1>
-          <p className="text-muted-foreground">Turn approved testimonials into shareable stories.</p>
-        </div>
+      <PageHeader
+        title="Case studies"
+        description="Turn approved testimonials into shareable stories."
+        actions={<>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-1" /> Generate</Button></DialogTrigger>
           <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
@@ -159,9 +163,10 @@ const CaseStudies = () => {
             </form>
           </DialogContent>
         </Dialog>
-      </div>
+        </>}
+      />
 
-      {items.length === 0 ? (
+      {fetching ? <ListSkeleton rows={3} /> : items.length === 0 ? (
         <Card className="p-16 text-center text-muted-foreground">
           <KudoSpotIcon className="h-12 w-12 mx-auto mb-3 opacity-20" />
           No case studies yet.
